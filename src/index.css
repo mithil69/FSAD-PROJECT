@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-cafe-bg: #f8f5f0;
+  --color-cafe-orange: #d97706;
+  --color-cafe-orange-dark: #b45309;
+  --color-cafe-orange-light: #fef3c7;
+  --color-cafe-text: #2d241e;
+  --color-cafe-muted: #78716c;
+  --color-cafe-border: #e7e5e4;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-cafe-bg text-cafe-text font-sans antialiased selection:bg-cafe-orange/30 selection:text-cafe-orange-dark;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-xl shadow-black/[0.03];
+  }
+  
+  .glass-dark {
+    @apply bg-[#2d241e]/80 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+
+  .card {
+    @apply bg-white border border-cafe-border/60 rounded-[32px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-cafe-orange to-cafe-orange-dark text-white px-8 py-3 rounded-2xl font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-cafe-orange/20 hover:shadow-xl hover:shadow-cafe-orange/30 hover:-translate-y-0.5 active:translate-y-0 active:shadow-md;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-cafe-orange/20 text-cafe-orange-dark px-8 py-3 rounded-2xl font-bold hover:bg-cafe-orange/5 hover:border-cafe-orange/40 transition-all duration-300 flex items-center justify-center gap-2;
+  }
+}
